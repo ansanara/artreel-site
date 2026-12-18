@@ -3,60 +3,586 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artreel — 준비 중</title>
-<meta name="description" content="Artreel — 준비 중">
-<meta name="robots" content="noindex">
+<title>Artreel AR2000 — 스크린이 있는 곳, 그곳이 영화관</title>
+<meta name="description" content="Artreel AR2000 은 영화사 KDM 으로 개봉 영화를 정식 상영하는 국산 디지털 시네마 서버입니다. 예약 무인 상영, 상영 전 자동 점검, 원격 운영, 직원 강의까지.">
+<meta property="og:title" content="Artreel AR2000 — 스크린이 있는 곳, 그곳이 영화관">
+<meta property="og:description" content="영화사 KDM 으로 개봉 영화를 정식 상영하는 국산 디지털 시네마 서버. 예약만 넣으면 대기 화면부터 영화, 서버 종료까지 저절로.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://artreel.co.kr/">
+<meta property="og:image" content="https://artreel.co.kr/img/og.jpg">
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
-  :root { --bg: #0b0f15; --text: #e8edf4; --muted: #9aa6b8; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 24px 16px; word-break: keep-all; -webkit-font-smoothing: antialiased;
-    background-image: radial-gradient(circle at 50% 38%, rgba(16,185,129,.12), transparent 55%);
+  :root {
+    --bg: #0b0f15; --bg2: #10151e; --card: #151c27; --line: #232c3b;
+    --text: #eef2f7; --muted: #9aa6b8; --dim: #6f7b8e;
+    --blue: #1a8cf8; --blue2: #5aaefc; --green: #34d399; --amber: #fbbf24; --red: #f87171;
+    --radius: 14px;
   }
-  .logo svg { width: min(380px, 72vw); height: auto; display: block; margin: 0 auto 40px; }
-  h1 { font-size: clamp(20px, 3.4vw, 28px); font-weight: 600; margin: 0; color: var(--muted); letter-spacing: -0.01em; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; word-break: keep-all;
+    font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+  /* 머리 */
+  header.top { position: sticky; top: 0; z-index: 20; background: rgba(11,15,21,.86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand img, .brand svg { height: 34px; width: auto; display: block; }
+  svg.wave-logo { aspect-ratio: 210.94 / 63.2; overflow: visible;
+    filter: drop-shadow(0 1px 0 rgba(4,6,10,.85)) drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  nav a.cta { color: #fff; background: var(--blue); padding: 8px 16px; border-radius: 999px; font-weight: 700; }
+  nav a.cta:hover { background: var(--blue2); }
+
+  /* 첫 화면 */
+  .hero { padding: 92px 0 40px; position: relative; overflow: hidden; text-align: center; }
+  .hero::before { content: ""; position: absolute; left: 50%; top: -260px; width: 1100px; height: 700px; transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(26,140,248,.20), transparent 70%); pointer-events: none; }
+  .hero .logo-big { width: min(360px, 74vw); height: auto; margin: 0 auto 34px; display: block; }
+  .hero h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.15; margin: 0 0 20px; letter-spacing: -0.03em; font-weight: 800; }
+  .hero p.lead { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 700px; margin: 0 auto 34px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn { display: inline-block; text-decoration: none; padding: 14px 24px; border-radius: 11px; font-weight: 700; font-size: 16px; }
+  .btn.primary { background: var(--blue); color: #fff; }
+  .btn.primary:hover { background: var(--blue2); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: #3a4659; }
+  .hero-shot { margin: 60px auto 0; max-width: 1080px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 34px; }
+  .chip { font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: var(--bg2); }
+  .chip b { color: var(--text); }
+
+  /* 그림 */
+  .shot { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid #2a3446; background: #12161f;
+    box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot a { display: block; cursor: zoom-in; }
+  .hero-shot .shot { box-shadow: 0 30px 100px rgba(0,0,0,.65), 0 0 140px rgba(26,140,248,.12); }
+  .cap { color: var(--dim); font-size: 14px; margin-top: 12px; text-align: center; }
+
+  /* 구역 */
+  section { padding: 84px 0; }
+  section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--blue2); margin-bottom: 10px; }
+  h2 { font-size: clamp(27px, 3.6vw, 40px); line-height: 1.25; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); max-width: 720px; margin: 0 0 44px; font-size: 18px; }
+  .center { text-align: center; } .center .sub { margin-left: auto; margin-right: auto; }
+
+  /* 대상 */
+  .who { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .who div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 12px; text-align: center; font-weight: 700; font-size: 15.5px; }
+  .who span { display: block; color: var(--dim); font-weight: 500; font-size: 13px; margin-top: 4px; }
+
+  /* 기능 줄 (그림 + 글) */
+  .row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; margin-bottom: 96px; }
+  .row:last-child { margin-bottom: 0; }
+  .row[id] { scroll-margin-top: 96px; }
+  .row.flip { grid-template-columns: 1fr 1.25fr; }
+  .row.flip .media { order: 2; }
+  .row .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(26,140,248,.15);
+    color: var(--blue2); font-weight: 800; margin-bottom: 14px; }
+  .row h3 { font-size: clamp(24px, 2.8vw, 31px); line-height: 1.3; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .row p { color: var(--muted); font-size: 17px; margin: 0 0 16px; }
+  .row ul { margin: 0; padding: 0; list-style: none; }
+  .row li { padding: 7px 0 7px 26px; position: relative; color: #c9d2de; font-size: 15.5px; }
+  .row li::before { content: ""; position: absolute; left: 3px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+  .duo { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; align-items: start; }
+
+  /* 흐름 */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 10px 0 0; }
+  .flow div { position: relative; text-align: center; padding: 26px 14px; background: var(--card); border: 1px solid var(--line); }
+  .flow div:first-child { border-radius: 14px 0 0 14px; } .flow div:last-child { border-radius: 0 14px 14px 0; }
+  .flow div + div { border-left: 0; }
+  .flow div:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; line-height: 28px; font-size: 15px; }
+  .flow b { display: block; font-size: 19px; margin-bottom: 6px; }
+  .flow span { color: var(--muted); font-size: 14.5px; }
+
+  /* 표 */
+  table.cmp { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 16px; }
+  table.cmp th, table.cmp td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+  table.cmp tr:last-child td { border-bottom: 0; }
+  table.cmp th { color: var(--muted); font-weight: 600; font-size: 14px; background: #121925; }
+  table.cmp td:first-child { color: var(--muted); width: 18%; }
+  table.cmp td.good { color: var(--text); font-weight: 700; }
+  table.cmp th.good { color: var(--blue2); }
+
+  /* 기능 카드 */
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px; }
+  .card .ico { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 14px; color: var(--blue2); background: rgba(26,140,248,.13); }
+  .card .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .card h4 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  /* 구성 */
+  .pack { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .box h3 { margin: 0 0 14px; font-size: 21px; }
+  .box dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 10px 14px; font-size: 15.5px; }
+  .box dt { color: var(--muted); } .box dd { margin: 0; }
+  .badge { display: inline-block; margin-top: 18px; padding: 8px 14px; border-radius: 10px; background: rgba(52,211,153,.12); color: var(--green); font-weight: 700; font-size: 15px; }
+  .steps { counter-reset: s; margin: 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: s; display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+  .steps b { display: block; } .steps span { color: var(--muted); }
+
+  /* 문의 */
+  .contact { text-align: center; }
+  .contact .sub { margin-left: auto; margin-right: auto; }
+  .contact .lines { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
+  .contact .lines a, .contact .lines div { min-width: 230px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; text-decoration: none; }
+  .contact .lines small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .contact .lines strong { font-size: 21px; }
+  .contact .lines a:hover { border-color: var(--blue); }
+  .contact .lines a.kakao strong { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .contact .lines a.kakao img { width: 26px; height: 26px; display: block; }
+  .contact .lines a.kakao:hover { border-color: #FEE500; }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--dim); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: flex-start; gap: 16px 28px; flex-wrap: wrap; align-items: center; }
+  footer img { height: 22px; opacity: .8; }
+  .fab { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; }
+  .kakao-fab { display: none; width: 46px; height: 46px; border-radius: 50%; background: #FEE500; color: #191919;
+    align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.4); transition: transform .15s; }
+  .kakao-fab.on { display: flex; }
+  .kakao-fab:hover { transform: scale(1.06); }
+  .kakao-fab svg { width: 24px; height: 24px; }
+  .totop { height: 44px; padding: 0 18px 0 14px; border-radius: 22px;
+    background: var(--blue); color: #fff; border: 0; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .02em;
+    box-shadow: 0 6px 18px rgba(0,0,0,.4); transition: background .2s; }
+  .totop:not(.show) { display: none; }
+  .totop.show { animation: fabIn .25s ease-out; }
+  @keyframes fabIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+  .totop:hover { background: var(--blue2); }
+  /* 그림 크게 보기 */
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(4,7,12,.9); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 32px; cursor: zoom-out; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox img { max-width: min(1600px, 100%); max-height: calc(100vh - 110px); width: auto; height: auto; border-radius: 10px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.7); transform: scale(.97); transition: transform .2s; }
+  .lightbox.open img { transform: none; }
+  .lightbox .lb-cap { color: var(--muted); font-size: 15px; margin-top: 14px; text-align: center; }
+  .lightbox .lb-hint { color: var(--dim); font-size: 13px; margin-top: 4px; }
+  body.lb-lock { overflow: hidden; }
+  .totop svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 560px) { .fab { right: 16px; bottom: 16px; } }
+
+  @media (max-width: 920px) {
+    nav a:not(.cta) { display: none; }
+    .row, .row.flip { grid-template-columns: 1fr; gap: 26px; margin-bottom: 70px; }
+    .row.flip .media { order: 0; }
+    .who { grid-template-columns: repeat(3, 1fr); }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .pack { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .flow div { border-radius: 14px !important; border-left: 1px solid var(--line) !important; }
+    .flow div::after { display: none; }
+    .duo { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 64px 0; }
+    .who { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    table.cmp { font-size: 14px; } table.cmp th, table.cmp td { padding: 11px 10px; }
+  }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="29"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#10b981"/></linearGradient>
-    <linearGradient id="la" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="29"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
-    <linearGradient id="lr" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="29"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
-    <symbol id="wordmark" viewBox="65 0 120 38">
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M67.5 25.5 L75.5 8.5 L83.5 25.5" stroke="url(#lg)" stroke-width="3.8"/>
-        <path d="M89.5 25.5 L89.5 8.5 L94.75 8.5 A4.25 4.25 0 0 1 94.75 17 L89.5 17 M94 17 L99.5 25.5" stroke="url(#lg)" stroke-width="3.8"/>
-        <path d="M104.5 8.5 L118 8.5 M111.25 8.5 L111.25 25.5" stroke="url(#lg)" stroke-width="3.8"/>
-        <path d="M123.5 25.5 L123.5 8.5 L128.75 8.5 A4.25 4.25 0 0 1 128.75 17 L123.5 17 M128 17 L133.5 25.5" stroke="url(#la)" stroke-width="3.8"/>
-        <path d="M148 8.5 L138.5 8.5 L138.5 25.5 L148 25.5" stroke="url(#la)" stroke-width="3.8"/>
-        <path d="M162.5 8.5 L153 8.5 L153 25.5 L162.5 25.5" stroke="url(#lr)" stroke-width="3.8"/>
-        <path d="M167.5 8.5 L167.5 25.5 L176 25.5" stroke="url(#lr)" stroke-width="3.8"/>
-      </g>
-      <path d="M74.0 18.0 L74.0 23.0 L78.3 20.5 Z" fill="url(#lg)"/>
-      <rect x="141.4" y="14.0" width="2.2" height="6.0" rx="0.8" fill="url(#la)"/>
-      <rect x="144.8" y="14.0" width="2.2" height="6.0" rx="0.8" fill="url(#la)"/>
-      <rect x="156.2" y="14.3" width="5.4" height="5.4" rx="1.1" fill="url(#lr)"/>
-      <rect x="180.0" y="21.6" width="4.2" height="4.2" rx="1.0" fill="url(#lr)"/>
-      <rect x="67.0" y="31.5" width="51.5" height="2.2" rx="1.1" fill="#10b981" fill-opacity=".71"/>
-      <rect x="122.0" y="31.5" width="26.5" height="2.2" rx="1.1" fill="#f59e0b" fill-opacity=".71"/>
-      <rect x="152.0" y="31.5" width="32.2" height="2.2" rx="1.1" fill="#ef4444" fill-opacity=".71"/>
-    </symbol>
-  </defs>
-</svg>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Artreel 처음으로"><img data-wave src="img/logo.svg" alt="Artreel"></a>
+    <nav>
+      <a href="#features">기능</a>
+      <a href="#safe">안심 상영</a>
+      <a href="#remote">원격 운영</a>
+      <a href="#quality">화질</a>
+      <a href="#pack">구성</a>
+      <a class="cta" href="#contact">시연 문의</a>
+    </nav>
+  </div>
+</header>
 
-<main>
-  <div class="logo" aria-label="Artreel"><svg viewBox="0 0 120 38" role="img"><use href="#wordmark" width="120" height="38"/></svg></div>
-  <h1>준비 중</h1>
-</main>
+<section class="hero">
+  <div class="wrap">
+    <img class="logo-big" data-wave src="img/logo.svg" alt="Artreel">
+    <h1>스크린이 있는 곳,<br>그곳이 영화관</h1>
+    <p class="lead">영화사 KDM 으로 개봉 영화를 정식 상영하는 국산 디지털 시네마 서버 <b>Artreel AR2000</b>. 예약만 넣으면 대기 화면부터 영화, 서버 종료까지 저절로 돌아갑니다.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">시연 문의</a>
+      <a class="btn ghost" href="#features">기능 보기</a>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>DCP · KDM</b> 정식 상영</span>
+      <span class="chip"><b>예약</b> 무인 상영</span>
+      <span class="chip"><b>인터넷</b>으로 영화 · KDM 전달</span>
+      <span class="chip"><b>24시간</b> 무인 시험 후 납품</span>
+    </div>
+    <div class="hero-shot">
+      <figure class="shot"><a href="img/show.webp" target="_blank"><img src="img/show.webp" alt="Artreel 상영 제어 화면" width="1600" height="974"></a></figure>
+      <div class="cap">상영 화면 — 지금 영화와 남은 시간, 상영 단추, 다음 순서가 한 화면에</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap center">
+    <div class="kicker">For</div>
+    <h2>이런 곳에 맞습니다</h2>
+    <p class="sub">DCI 인증 장비가 부담스러운 곳에서도 같은 DCP · KDM 방식으로 최신 영화를 상영합니다.</p>
+    <div class="who">
+      <div>문화예술회관<span>시 · 군 공연장</span></div>
+      <div>문화재단 상영관<span>공공 영화관</span></div>
+      <div>작은 영화관<span>독립 · 예술관</span></div>
+      <div>순회 · 야외 상영<span>들고 다니며</span></div>
+      <div>영화제<span>기간 상영</span></div>
+      <div>자동차극장<span>야외 스크린</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">Features</div>
+    <h2>그림으로 보는 AR2000</h2>
+    <p class="sub">영화 담당 직원 한 명이면 충분하도록, 어려운 일은 서버가 합니다.</p>
+
+    <div class="row">
+      <div class="media"><figure class="shot"><a href="img/schedule.webp" target="_blank"><img src="img/schedule.webp" alt="주간 예약 화면" loading="lazy" width="1600" height="974"></a></figure></div>
+      <div>
+        <div class="num">1</div>
+        <h3>예약하면 저절로 상영</h3>
+        <p>주간 표에 상영을 넣어 두면 그 시각에 대기 화면, 예고편, 영화 순서로 상영합니다.</p>
+        <ul>
+          <li>영화 15분 전부터 홍보 영상 · 음악 반복, 정시에 영화</li>
+          <li>영화 등급에 맞는 예고편을 서버가 골라 붙임</li>
+          <li>프로젝터 · 조명 · 커튼 · 마스킹 자동, 끝나면 서버 종료</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row flip">
+      <div class="media"><figure class="shot"><a href="img/precheck.webp" target="_blank"><img src="img/precheck.webp" alt="상영 전 점검 화면" loading="lazy" width="860" height="760"></a></figure></div>
+      <div>
+        <div class="num">2</div>
+        <h3>상영 30분 전,<br>스스로 점검</h3>
+        <p>출력 · 소리 · KDM · 영화 파일 · 디스크 · 디코딩 속도를 미리 확인합니다.</p>
+        <ul>
+          <li>문제가 있으면 화면에 빨간 띠, 담당자에게 메일</li>
+          <li>서버 하드 고장 징후 · 온도를 미리 알림</li>
+          <li>[문제 보내기] 한 번이면 기록과 화면이 아트영상으로</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="media duo">
+        <figure class="shot"><a href="img/lesson.webp" target="_blank"><img src="img/lesson.webp" alt="프로그램 안 강의 화면" loading="lazy" width="980" height="580"></a></figure>
+        <figure class="shot"><a href="img/tutorlist.webp" target="_blank"><img src="img/tutorlist.webp" alt="강의 목록" loading="lazy" width="600" height="789"></a></figure>
+      </div>
+      <div>
+        <div class="num">3</div>
+        <h3>처음 쓰는 직원도 바로</h3>
+        <p>프로그램 안 강의 8개가 실제 화면에서 누를 곳을 짚어 줍니다. 짚은 단추를 누르면 다음 단계로.</p>
+        <ul>
+          <li>연습용 영화로 — 진짜 영화는 건드리지 않음</li>
+          <li>영화 넣기 · 플레이리스트 · 상영 · 예약까지</li>
+          <li>직원 화면은 쓸 메뉴만 (초보 모드), 화면마다 잠금</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row flip">
+      <div class="media"><figure class="shot"><a href="img/color.webp" target="_blank"><img src="img/color.webp" alt="화면 색감과 미리보기" loading="lazy" width="1130" height="510"></a></figure></div>
+      <div>
+        <div class="num">4</div>
+        <h3>화면은 상영관 장비에 맞게</h3>
+        <p>프로젝터 · LED 마다 다른 색을 맞추고, 적용 전과 후를 나란히 보며 확인합니다.</p>
+        <ul>
+          <li>밝기 · 대비 · 검은 레벨 · 채도 · 색온도 · 틴트</li>
+          <li>[스크린에 송출] 로 실제 스크린에서 바로 확인</li>
+          <li>컬러바 · 5.1 채널 · 싱크 · 4K · HFR · fps 섞기 시험 영상</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="media"><figure class="shot"><a href="img/soundwiz.webp" target="_blank"><img src="img/soundwiz.webp" alt="음성 측정 안내 화면" loading="lazy" width="820" height="527"></a></figure></div>
+      <div>
+        <div class="num">5</div>
+        <h3>소리까지 영화관 기준으로</h3>
+        <p>설치할 때 측정 마이크를 객석에 두고 안내 화면을 따라 맞춥니다. 시네마 프로세서로 하던 조정을 서버가 합니다.</p>
+        <ul>
+          <li>채널 레벨 스크린 85 dB · 서라운드 82 dB</li>
+          <li>31밴드 RTA 로 스피커 EQ 자동 보정</li>
+          <li>서라운드 지연 자동 계산</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row flip" id="safe">
+      <div class="media"><figure class="shot"><a href="img/health.webp" target="_blank"><img src="img/health.webp" alt="장치 상태 화면" loading="lazy" width="634" height="350"></a></figure></div>
+      <div>
+        <div class="num">6</div>
+        <h3>고장이 나도<br>상영은 이어서</h3>
+        <p>영상 출력을 두 길로 준비하고, 서버 부품의 상태를 늘 지켜봅니다.</p>
+        <ul>
+          <li>출력 카드가 멈추면 바로 알림, 그래픽카드 출력으로 바꿔 이어서 상영</li>
+          <li>HDMI 케이블이 빠지면 바로 알림, 끊긴 위치로 JUMP</li>
+          <li>하드 · 그래픽카드 · 음성 장치 · 팬 · 온도 · 인터넷 속도를 한 화면에</li>
+          <li>Windows 절전 · 업데이트 재시작 · 알림을 상영용으로 한 번에</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="remote" class="alt">
+  <div class="wrap">
+    <div class="kicker">Remote</div>
+    <h2>하드 없이, 인터넷으로</h2>
+    <p class="sub">서버는 상영관에 두고 영화와 KDM 은 아트영상이 보냅니다. 상영 시각까지 정해 보내면 다 받은 뒤 그 시각에 저절로 상영합니다.</p>
+    <div class="flow">
+      <div><b>영화사</b><span>영화 · KDM</span></div>
+      <div><b>아트영상</b><span>받아서 맞는 서버로</span></div>
+      <div><b>상영관 서버</b><span>받기 · 확인 · 등록</span></div>
+      <div><b>스크린</b><span>예약 시각에 상영</span></div>
+    </div>
+    <div class="row flip" style="margin-top:56px">
+      <div class="media"><figure class="shot"><a href="img/board.webp" target="_blank"><img src="img/board.webp" alt="상영관 현황판" loading="lazy" width="920" height="378"></a></figure></div>
+      <div>
+        <h3>여러 상영관을<br>한 화면에서</h3>
+        <p>아트영상 현황판에 상영관마다 지금 상영 · 다음 예약 · 받는 영화 · 문제가 보입니다. 문제가 생기면 원격으로 바로 들어가 봅니다.</p>
+        <ul>
+          <li>영화를 보내며 상영 예약까지, 다 받으면 그 시각에 상영</li>
+          <li>받다가 끊겨도 받은 곳부터 이어서</li>
+          <li>홍보 · 광고 영상(MP4)도 기간을 정해 잠가서 보냄</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="media"><figure class="shot"><a href="img/ingest.webp" target="_blank"><img src="img/ingest.webp" alt="영화 넣기 화면" loading="lazy" width="1338" height="482"></a></figure></div>
+      <div>
+        <h3>인터넷이 없어도</h3>
+        <p>영화사 하드를 꽂고 [인제스트] 를 누르면 영화가 들어갑니다. KDM 은 USB 로 넣습니다.</p>
+        <ul>
+          <li>넣기 전에 빠진 파일 · 손상을 먼저 점검</li>
+          <li>복사한 파일을 원본 확인 값과 하나하나 대조</li>
+          <li>영화사 하드에는 아무것도 쓰지 않음</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quality">
+  <div class="wrap">
+    <div class="kicker">Quality</div>
+    <h2>영화사 원본 그대로</h2>
+    <p class="sub">극장용으로 만든 DCP 원본을 그대로 상영해, 영상 파일로 틀 때보다 압축 손상이 적고 극장용 5.1 음향이 그대로 나갑니다.</p>
+    <table class="cmp">
+      <tr><th></th><th class="good">AR2000 (DCP 원본)</th><th>영상 파일 · 블루레이</th></tr>
+      <tr><td>영상</td><td class="good">JPEG 2000, 최대 250Mbps · 12비트 색</td><td>H.264 등, 보통 10~40Mbps · 8비트</td></tr>
+      <tr><td>소리</td><td class="good">무압축 PCM 24비트 5.1</td><td>압축 음성이 많음</td></tr>
+      <tr><td>출력</td><td class="good">1080p · 2K, 최대 60fps · HFR(48·60fps)</td><td>장비에 따라</td></tr>
+      <tr><td>프레임</td><td class="good">24 · 25 · 30fps 광고 · 영화를 한 목록에서 맞춰 상영, 소리는 원래 속도</td><td>—</td></tr>
+      <tr><td>4K</td><td class="good">서버는 그대로, 4K 업그레이드 가능</td><td>—</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">All features</div>
+    <h2>필요한 기능은 서버 한 대에</h2>
+    <p class="sub">상영부터 관리까지, 따로 장비를 더하지 않아도 됩니다.</p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><h4>상영 형식</h4><p>DCP(SMPTE · Interop), 2K · 4K, HFR, 자막 · 자막판 자동 교체, 3D 는 2D 로, MP4 · MOV 같은 일반 영상 · 이미지 · 음악</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h4>예약 · 무인</h4><p>주간 스케줄, 대기 상영, 자동 예고편, 프로젝터 · 조명 · 커튼 · 마스킹 제어, 서버 자동 종료</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div><h4>KDM</h4><p>아트영상이 받아 자동 배달, 예약 회차 KDM 문제 2주 전 알림, KDM 서명 확인</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><h4>원격 운영</h4><p>원격 화면으로 점검, 여러 상영관 현황판, 영화 보내며 상영 예약, 휴대폰 웹 원격 · 로비 TV 상영시간표는 QR 로 바로</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div><h4>음향</h4><p>5.1 · 7.1, 채널 볼륨 · 31밴드 EQ, 측정 마이크 자동 보정 · 서라운드 지연, 일반 영상 음량 맞춤</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div><h4>안내 방송</h4><p>AI 음성으로 상영 시작 · 촬영 금지 · 비상구 안내 방송을 바로 만들기 (목소리 10가지)</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h4>보고 · 기록</h4><p>상영 보고서(PDF · CSV), 고친 흔적을 알 수 있는 상영 기록, 알림 메일 · 하루 요약</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h4>보안</h4><p>서버 열쇠는 TPM 보안 칩 안에, 등록된 서버에서만 상영, PC 시계 앞당기기 막기</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h4>이중 출력</h4><p>출력 카드 + 그래픽카드 예비 출력, 카드 멈춤 · HDMI 끊김 알림, 끊긴 위치로 JUMP</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h4>장치 상태</h4><p>하드 고장 징후 · 그래픽카드 · 음성 장치 · 팬 · 온도 · 인터넷 속도, 이상하면 알림 창</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><h4>쉬운 운영</h4><p>초보 · 기본 모드, 화면마다 잠금, 프로그램 안 강의 8개, 상영용 Windows 설정 한 번에</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><polygon points="10 14 15 16.5 10 19 10 14"/></svg></div><h4>홍보 영상 잠금</h4><p>MP4 홍보 · 광고 영상도 기간을 정해 잠가서 보냄, 그 기간에만 상영 (인터넷 · USB)</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pack">
+  <div class="wrap">
+    <div class="kicker">Package</div>
+    <h2>조립 · 시험까지 끝내고 납품</h2>
+    <p class="sub">부품을 모두 장착하고 24시간 무인 연속 상영 시험을 통과한 서버만 보내 드립니다. 프로젝터 · LED · 앰프 · 스피커는 상영관 장비를 그대로 씁니다.</p>
+    <div class="pack">
+      <div class="box">
+        <h3>구성</h3>
+        <dl>
+          <dt>서버</dt><dd>3U 랙 케이스 · Intel Core i5 · 메모리 16GB · SSD + 영화 보관 HDD 4TB</dd>
+          <dt>그래픽카드</dt><dd>NVIDIA (영화 디코딩 · 예비 영상 출력)</dd>
+          <dt>영상 출력</dt><dd>Blackmagic DeckLink — HDMI · SDI, 1080p · 2K 최대 60fps</dd>
+          <dt>음성 출력</dt><dd>5.1 아날로그 사운드카드</dd>
+          <dt>운영체제</dt><dd>Windows 11 Pro (정품)</dd>
+          <dt>포함</dt><dd>Artreel 사용권 · 운영 교육 1회 · 1년 원격 지원 · 업데이트</dd>
+        </dl>
+        <span class="badge">✓ 2년째부터 연간 유지보수 선택</span>
+      </div>
+      <div class="box">
+        <h3>설치 순서</h3>
+        <ol class="steps">
+          <li><div><b>사전 확인</b><span>프로젝터 · LED · 앰프 · 스피커 연결 단자와 네트워크를 전화 · 사진으로</span></div></li>
+          <li><div><b>납품 전 시험</b><span>24시간 무인 연속 상영 시험 통과</span></div></li>
+          <li><div><b>현장 설치</b><span>연결, 화면 · 소리 맞춤, 시험 상영 (하루)</span></div></li>
+          <li><div><b>운영 교육</b><span>영화 넣기 · KDM · 플레이리스트 · 예약 — 약 1시간</span></div></li>
+          <li><div><b>원격 지원</b><span>문제가 생기면 인터넷으로 바로 확인</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact alt">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <h2>상영관 장비에 연결해 보여 드립니다</h2>
+    <p class="sub">시연 · 견적 문의는 전화나 메일로 주세요.</p>
+    <div class="lines">
+      <a href="tel:02-2264-1208"><small>전화</small><strong>02-2264-1208</strong></a>
+      <a id="kakao" class="kakao" href="#contact" target="_blank" rel="noopener" hidden><small>카카오톡</small><strong><img src="img/kakao.svg" alt="" width="26" height="26">채널 상담</strong></a>
+      <a id="mail" href="#contact" data-u="tcatnoc.leertra" data-d="moc.liamg"><small>메일</small><strong>artreel.contact [at] gmail.com</strong></a>
+    </div>
+    <script>
+      (function () { var a = document.getElementById("mail"); if (!a) return;
+        var r = function (x) { return x.split("").reverse().join(""); };
+        var e = r(a.getAttribute("data-u")) + "@" + r(a.getAttribute("data-d"));
+        a.querySelector("strong").textContent = e; a.href = "mailto:" + e; })();
+    </script>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.svg" alt="Artreel">
+    <span>© 2026 아트영상 · Artreel AR2000 디지털 시네마 서버</span>
+  </div>
+</footer>
+
+<script>
+  /* 로고 아래 물결이 흐름 */
+  (function () {
+    var imgs = document.querySelectorAll("img[data-wave]");
+    if (!imgs.length || !document.createElementNS) return;
+    var MARK = '<g fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M-23.15 -7.15 V-17.15 H-13.15" stroke="#34d399"/><path d="M172.89 -17.15 H182.89 V-7.15" stroke="#fbbf24"/><path d="M182.89 29.15 V39.15 H172.89" stroke="#f87171"/><path d="M-13.15 39.15 H-23.15 V29.15" stroke="#6b7486"/></g><path d="M0 19 L8.17 0 L16.34 19 M3.1 11.78 L13.24 11.78 M28.84 19 V0 H35.48 A4.75 4.75 0 0 1 35.48 9.5 H28.84 M35.01 9.5 L41.38 19 M53.88 0 H67.18 M60.53 0 V19 M79.68 19 V0 H86.32 A4.75 4.75 0 0 1 86.32 9.5 H79.68 M85.84 9.5 L92.22 19 M114.98 0 H104.72 V19 H114.98 M104.72 9.5 H113.44 M137.74 0 H127.48 V19 H137.74 M127.48 9.5 H136.2 M150.24 0 V19 H159.74" fill="none" stroke="#f1f5f9" stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/>';
+    var X0 = -4, X1 = 163.74, WY = 28.5, AMP = 2.6, LAM = 80, PH = 0.6, SW = 1.5, PERIOD = 3.2, BREATH = 7;
+    /* 줄마다: 아래로, 크기, 굵기, 진하기, 박자 어긋남, 빠르기 */
+    var LINES = [[0, 1, 1, 1, 0, 1], [5.2, .85, .75, .6, .5, .9], [10, .7, .58, .36, 1, .8]];
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var sets = [];
+    imgs.forEach(function (img, n) {
+      var gid = "artreelWaveLive" + n, w = "";
+      for (var i = LINES.length - 1; i >= 0; i--) {
+        var L = LINES[i], sw = SW * L[2];
+        w += '<g opacity="' + L[3] + '">' +
+             '<path fill="none" stroke="#000" stroke-opacity=".33" stroke-width="' + (sw + 1.6).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round" transform="translate(.2 1.9)"/>' +
+             '<path fill="none" stroke="rgb(8,10,16)" stroke-opacity=".7" stroke-width="' + sw.toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.1)"/>' +
+             '<path fill="none" stroke="url(#' + gid + ')" stroke-width="' + sw.toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      }
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "-25.6 -19.6 210.94 63.2");
+      svg.setAttribute("class", ((img.getAttribute("class") || "") + " wave-logo").trim());
+      svg.setAttribute("role", "img"); svg.setAttribute("aria-label", img.alt || "Artreel");
+      svg.innerHTML = '<defs><linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="' + X0 + '" y1="0" x2="' + X1 + '" y2="0">' +
+        '<stop offset="0" stop-color="#34d399"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient></defs>' + w + MARK;
+      img.parentNode.replaceChild(svg, img);
+      var groups = svg.querySelectorAll("g[opacity]"), list = [];
+      for (var g = 0; g < groups.length; g++) list.push({ line: LINES[LINES.length - 1 - g], paths: groups[g].querySelectorAll("path") });
+      sets.push(list);
+    });
+    function draw(t) {
+      var breath = 1 + 0.15 * Math.sin(2 * Math.PI * t / BREATH);
+      sets.forEach(function (list) {
+        list.forEach(function (it) {
+          var L = it.line, shift = 2 * Math.PI * t * L[5] / PERIOD, amp = AMP * L[1] * breath, d = "";
+          for (var u = X0; u <= X1 + 1e-6; u += 1) {
+            var k = (u - X0) / (X1 - X0), env = Math.pow(Math.max(0, Math.sin(Math.PI * k)), 0.8);
+            var y = WY + L[0] + amp * env * Math.sin(2 * Math.PI * (u - X0) / LAM + PH + L[4] - shift);
+            d += (u === X0 ? "M" : "L") + u.toFixed(2) + " " + y.toFixed(2);
+          }
+          for (var p = 0; p < it.paths.length; p++) it.paths[p].setAttribute("d", d);
+        });
+      });
+    }
+    draw(0);
+    if (still) return;
+    var start = null, last = 0;
+    function frame(now) {
+      if (start === null) start = now;
+      if (now - last >= 33) { last = now; draw((now - start) / 1000); }  /* 약 30 fps */
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="그림 크게 보기">
+  <img id="lb-img" src="" alt="">
+  <div class="lb-cap" id="lb-cap"></div>
+  <div class="lb-hint">아무 곳이나 누르면 닫힙니다</div>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById("lightbox"), img = document.getElementById("lb-img"), cap = document.getElementById("lb-cap");
+    var close = function () { box.classList.remove("open"); document.body.classList.remove("lb-lock"); };
+    document.querySelectorAll(".shot a").forEach(function (a) {
+      a.removeAttribute("target");
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var t = a.querySelector("img");
+        img.src = a.getAttribute("href"); img.alt = t ? t.alt : "";
+        cap.textContent = t ? t.alt : "";
+        box.classList.add("open"); document.body.classList.add("lb-lock");
+      });
+    });
+    box.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+
+<div class="fab">
+<a class="kakao-fab" id="kakao-fab" href="#contact" target="_blank" rel="noopener" title="카카오톡 상담" aria-label="카카오톡 상담"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.3 0 9.6-3.4 9.6-7.6S17.3 3.2 12 3.2z"/></svg></a>
+<button class="totop" id="totop" type="button" title="맨 위로">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg>맨 위로
+</button>
+</div>
+<script>
+  (function () {
+    /* 카카오톡 채널 채팅 주소 — 넣으면 오른쪽 아래 '카톡 상담' 단추와 문의 칸 '카카오톡' 이 보입니다
+       (카카오톡 채널 관리자센터 → 채널 URL, 예: https://pf.kakao.com/_xxxxxx/chat). 비우면 둘 다 숨김. */
+    var KAKAO = "https://pf.kakao.com/_QGiCX/chat";
+    if (KAKAO) {
+      var f = document.getElementById("kakao-fab"); f.href = KAKAO; f.classList.add("on");
+      var k = document.getElementById("kakao"); k.href = KAKAO; k.hidden = false;
+      var sub = document.querySelector(".contact .sub"); if (sub) sub.textContent = "시연 · 견적 문의는 전화 · 메일 · 카카오톡으로 주세요.";
+    }
+    var b = document.getElementById("totop");
+    var up = function (e) { if (e) e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    var onScroll = function () { b.classList.toggle("show", window.scrollY > 600); };
+    b.addEventListener("click", up);
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  })();
+</script>
 
 </body>
 </html>
