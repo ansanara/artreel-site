@@ -122,6 +122,10 @@
   .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
   /* 구성 */
+  .packhead { display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: center; margin-bottom: 44px; }
+  .packhead .sub { margin-bottom: 0; }
+  .server { margin: 0; text-align: center; background: radial-gradient(closest-side, rgba(150,180,225,.34), transparent 92%); }
+  .server img { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; }
   .pack { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
   .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
   .box h3 { margin: 0 0 14px; font-size: 21px; }
@@ -181,7 +185,8 @@
     .row.flip .media { order: 0; }
     .who { grid-template-columns: repeat(3, 1fr); }
     .grid { grid-template-columns: 1fr 1fr; }
-    .pack { grid-template-columns: 1fr; }
+    .pack, .packhead { grid-template-columns: 1fr; }
+    .server img { max-width: 240px; }
     .flow { grid-template-columns: 1fr 1fr; gap: 12px; }
     .flow div { border-radius: 14px !important; border-left: 1px solid var(--line) !important; }
     .flow div::after { display: none; }
@@ -394,6 +399,7 @@
       <tr><td>소리</td><td class="good">무압축 PCM 24비트 5.1</td><td>압축 음성이 많음</td></tr>
       <tr><td>출력</td><td class="good">1080p · 2K, 최대 60fps · HFR(48·60fps)</td><td>장비에 따라</td></tr>
       <tr><td>프레임</td><td class="good">24 · 25 · 30fps 광고 · 영화를 한 목록에서 맞춰 상영, 소리는 원래 속도</td><td>—</td></tr>
+      <tr><td>안정성</td><td class="good">전용 출력 카드로 영화만, 2초 앞까지 미리 준비해 안정적으로</td><td>알림 창 · 다른 프로그램의 영향</td></tr>
       <tr><td>4K</td><td class="good">서버는 그대로, 4K 업그레이드 가능</td><td>—</td></tr>
     </table>
   </div>
@@ -423,9 +429,14 @@
 
 <section id="pack">
   <div class="wrap">
-    <div class="kicker">Package</div>
-    <h2>조립 · 시험까지 끝내고 납품</h2>
-    <p class="sub">부품을 모두 장착하고 24시간 무인 연속 상영 시험을 통과한 서버만 보내 드립니다. 프로젝터 · LED · 앰프 · 스피커는 상영관 장비를 그대로 씁니다.</p>
+    <div class="packhead">
+      <div>
+        <div class="kicker">Package</div>
+        <h2>조립 · 시험까지 끝내고 납품</h2>
+        <p class="sub">부품을 모두 장착하고 24시간 무인 연속 상영 시험을 통과한 서버만 보내 드립니다. 프로젝터 · LED · 앰프 · 스피커는 상영관 장비를 그대로 씁니다.</p>
+      </div>
+      <figure class="server"><img src="img/server.webp" alt="AR2000 서버와 상영 제어 화면" loading="lazy" width="923" height="826"><figcaption class="cap">AR2000 서버 · 상영 제어 화면</figcaption></figure>
+    </div>
     <div class="pack">
       <div class="box">
         <h3>구성</h3>
