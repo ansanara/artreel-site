@@ -126,17 +126,11 @@
   .packhead .sub { margin-bottom: 0; }
   .server { margin: 0; text-align: center; background: radial-gradient(closest-side, rgba(150,180,225,.34), transparent 92%); }
   .server img { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto; }
-  .pack { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
   .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
   .box h3 { margin: 0 0 14px; font-size: 21px; }
-  .box dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 10px 14px; font-size: 15.5px; }
+  .box dl { margin: 0; display: grid; grid-template-columns: 96px 1fr 96px 1fr; gap: 14px 18px; font-size: 15.5px; }
   .box dt { color: var(--muted); } .box dd { margin: 0; }
   .badge { display: inline-block; margin-top: 18px; padding: 8px 14px; border-radius: 10px; background: rgba(52,211,153,.12); color: var(--green); font-weight: 700; font-size: 15px; }
-  .steps { counter-reset: s; margin: 0; padding: 0; list-style: none; }
-  .steps li { counter-increment: s; display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
-  .steps li:last-child { border-bottom: 0; }
-  .steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 14px; }
-  .steps b { display: block; } .steps span { color: var(--muted); }
 
   /* 문의 */
   .contact { text-align: center; }
@@ -185,7 +179,8 @@
     .row.flip .media { order: 0; }
     .who { grid-template-columns: repeat(3, 1fr); }
     .grid { grid-template-columns: 1fr 1fr; }
-    .pack, .packhead { grid-template-columns: 1fr; }
+    .packhead { grid-template-columns: 1fr; }
+    .box dl { grid-template-columns: 96px 1fr; }
     .server img { max-width: 240px; }
     .flow { grid-template-columns: 1fr 1fr; gap: 12px; }
     .flow div { border-radius: 14px !important; border-left: 1px solid var(--line) !important; }
@@ -433,11 +428,10 @@
       <div>
         <div class="kicker">Package</div>
         <h2>조립 · 시험까지 끝내고 납품</h2>
-        <p class="sub">부품을 모두 장착하고 24시간 무인 연속 상영 시험을 통과한 서버만 보내 드립니다. 프로젝터 · LED · 앰프 · 스피커는 상영관 장비를 그대로 씁니다.</p>
+        <p class="sub">부품을 모두 장착하고 24시간 무인 연속 상영 시험을 통과한 서버만 보내 드립니다. 프로젝터 · LED · 앰프 · 스피커는 상영관 장비를 그대로 씁니다. 설치하는 날 화면과 소리를 맞추고 시험 상영까지 해 드립니다.</p>
       </div>
       <figure class="server"><img src="img/server.webp" alt="AR2000 서버와 상영 제어 화면" loading="lazy" width="923" height="826"><figcaption class="cap">AR2000 서버 · 상영 제어 화면</figcaption></figure>
     </div>
-    <div class="pack">
       <div class="box">
         <h3>구성</h3>
         <dl>
@@ -450,17 +444,6 @@
         </dl>
         <span class="badge">✓ 2년째부터 연간 유지보수 선택</span>
       </div>
-      <div class="box">
-        <h3>설치 순서</h3>
-        <ol class="steps">
-          <li><div><b>사전 확인</b><span>프로젝터 · LED · 앰프 · 스피커 연결 단자와 네트워크를 전화 · 사진으로</span></div></li>
-          <li><div><b>납품 전 시험</b><span>24시간 무인 연속 상영 시험 통과</span></div></li>
-          <li><div><b>현장 설치</b><span>연결, 화면 · 소리 맞춤, 시험 상영 (하루)</span></div></li>
-          <li><div><b>운영 교육</b><span>영화 넣기 · KDM · 플레이리스트 · 예약 — 약 1시간</span></div></li>
-          <li><div><b>원격 지원</b><span>문제가 생기면 인터넷으로 바로 확인</span></div></li>
-        </ol>
-      </div>
-    </div>
   </div>
 </section>
 
